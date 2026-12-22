@@ -103,7 +103,7 @@
   "toolkit.title": "المهارات",
   "tool.design": "التصميم",
   "tool.front": "فرونت إند",
-  "tool.stack": "ستاك وأدوات",
+  "tool.stack": "أدوات",
   "t.research": "بحث المستخدم",
   "t.personas": "بيرسونا وخرائط التعاطف",
   "t.flows": "مسارات المستخدم",
