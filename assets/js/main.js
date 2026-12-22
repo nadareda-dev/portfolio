@@ -13,6 +13,8 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
+  document.documentElement.className = (document.documentElement.className + " js-ready").replace(/^\s+/, "");
+
   var AR = {
   "skip": "روح على المحتوى",
   "nav.work": "المشاريع",
@@ -126,7 +128,8 @@
   "footer.rights": "٢٠٢٦ — ندا رضا",
   "footer.top": "لأعلى",
   "hero.stackk": "الستاك",
-  "p.player.stack": "⁦C++⁩ · كونسول · داتا ستراكتشرز"
+  "p.player.stack": "⁦C++⁩ · كونسول · داتا ستراكتشرز",
+  "nav.menu": "القائمة"
 };
   var COUNTS = {"mean": 1, "ux": 6, "front": 6, "ai": 2};
   var AR_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
@@ -142,7 +145,14 @@
     store.set("nada-theme", theme);
   }
 
-  var params = new URLSearchParams(location.search);
+  var params = (function () {
+    var q = location.search.replace(/^\?/, "").split("&"), map = {};
+    for (var i = 0; i < q.length; i++) {
+      var part = q[i].split("=");
+      if (part[0]) { map[decodeURIComponent(part[0])] = decodeURIComponent(part[1] || ""); }
+    }
+    return { get: function (k) { return map[k] == null ? null : map[k]; } };
+  })();
   var urlTheme = params.get("theme");
   setTheme(urlTheme === "dark" || urlTheme === "light" ? urlTheme : store.get("nada-theme") || "light");
 
@@ -213,10 +223,33 @@
     });
   }
 
+  /* 3b. Mobile nav -------------------------------------------------------- */
+  var navBtn = $("#navToggle");
+  var navPanel = $("#mobileNav");
+  if (navBtn && navPanel) {
+    var closeNav = function () {
+      navPanel.className = "mobile-nav";
+      navBtn.setAttribute("aria-expanded", "false");
+    };
+    navBtn.addEventListener("click", function () {
+      var open = navPanel.className.indexOf("is-open") > -1;
+      if (open) { closeNav(); }
+      else { navPanel.className = "mobile-nav is-open"; navBtn.setAttribute("aria-expanded", "true"); }
+    });
+    var mlinks = navPanel.getElementsByTagName("a");
+    for (var mi = 0; mi < mlinks.length; mi++) {
+      mlinks[mi].addEventListener("click", closeNav);
+    }
+  }
+
   /* 4. Mast --------------------------------------------------------------- */
   var mast = $("#mast");
   if (mast) {
-    var onScroll = function () { mast.classList.toggle("is-scrolled", window.scrollY > 8); };
+    var onScroll = function () {
+      var scrolled = (window.pageYOffset || document.documentElement.scrollTop || 0) > 8;
+      if (scrolled) { mast.className = "site-head is-scrolled"; }
+      else { mast.className = "site-head"; }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
