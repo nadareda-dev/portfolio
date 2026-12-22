@@ -112,11 +112,11 @@ ul{margin:0;padding:0;list-style:none}
 /* 7. Project cards --------------------------------------------------------- */
 .fcard{display:block;position:relative;margin-bottom:26px;color:#fff3e7;overflow:hidden;border-radius:24px}
 .fcard:hover{text-decoration:none}
-.fcard__media{display:block;position:relative;overflow:hidden;padding-top:75%;background:#3a172f}
+.fcard__media{display:block;position:relative;overflow:hidden;padding-top:62.5%;background:#3a172f}
 .fcard__media.is-1610{padding-top:62.5%}
 .fcard__media img{position:absolute;top:0;left:0;width:100%;height:100%;-o-object-fit:cover;object-fit:cover;-o-object-position:top center;object-position:top center;-webkit-transition:-webkit-transform .7s ease;transition:transform .7s ease}
 .fcard:hover .fcard__media img{-webkit-transform:scale(1.045);transform:scale(1.045)}
-.fcard__media:after{content:"";position:absolute;left:0;right:0;bottom:0;top:0;background-image:-webkit-linear-gradient(top,rgba(91,42,68,0) 30%,rgba(91,42,68,.55) 68%,rgba(91,42,68,.92) 100%);background-image:linear-gradient(to bottom,rgba(91,42,68,0) 30%,rgba(91,42,68,.55) 68%,rgba(91,42,68,.92) 100%)}
+.fcard__media:after{content:"";position:absolute;left:0;right:0;bottom:0;top:0;background-image:-webkit-linear-gradient(top,rgba(58,23,47,0) 30%,rgba(58,23,47,.55) 68%,rgba(58,23,47,.92) 100%);background-image:linear-gradient(to bottom,rgba(58,23,47,0) 30%,rgba(58,23,47,.55) 68%,rgba(58,23,47,.92) 100%)}
 .fcard__body{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:2}
 .fcard__num{display:block;font-size:.66rem;letter-spacing:.24em;color:#ff3e85;margin-bottom:6px}
 .fcard__name{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:1.7rem;line-height:1;color:#fff3e7;margin-bottom:6px}
@@ -365,10 +365,10 @@ a.pcard__media:hover img{-webkit-transform:scale(1.03);transform:scale(1.03)}
 /* 17. Layered surfaces ------------------------------------------------------
    The burgundy reads as a soft wash rather than a flat fill: a lighter, warmer
    top edge falling to a deeper base. Literal gradients only (no custom props). */
-.band{background:#5b2a44;background-image:-webkit-linear-gradient(160deg,#6b3351 0%,#5b2a44 62%,#4f2139 100%);background-image:linear-gradient(160deg,#6b3351 0%,#5b2a44 62%,#4f2139 100%)}
+.band{background:#4a1d38;background-image:-webkit-linear-gradient(155deg,#4a1d38 0%,#3a172f 58%,#331229 100%);background-image:linear-gradient(155deg,#4a1d38 0%,#3a172f 58%,#331229 100%)}
 .contact{background:#3a172f;background-image:-webkit-linear-gradient(155deg,#4a1d38 0%,#3a172f 58%,#331229 100%);background-image:linear-gradient(155deg,#4a1d38 0%,#3a172f 58%,#331229 100%)}
 .pcard__type--terminal{background:#5b2a44;background-image:-webkit-linear-gradient(158deg,#6b3351 0%,#5b2a44 72%);background-image:linear-gradient(158deg,#6b3351 0%,#5b2a44 72%)}
 [data-theme="dark"] body{background-image:-webkit-linear-gradient(top,#5b2a44 0%,#552540 45%,#4a1f38 100%);background-image:linear-gradient(180deg,#5b2a44 0%,#552540 45%,#4a1f38 100%);background-repeat:no-repeat;background-size:100% 100%}
-[data-theme="dark"] .band{background-image:-webkit-linear-gradient(160deg,#45203a 0%,#3a172f 62%,#341330 100%);background-image:linear-gradient(160deg,#45203a 0%,#3a172f 62%,#341330 100%)}
+[data-theme="dark"] .band{background-image:-webkit-linear-gradient(155deg,#40203a 0%,#3a172f 58%,#341530 100%);background-image:linear-gradient(155deg,#40203a 0%,#3a172f 58%,#341530 100%)}
 [data-theme="dark"] .contact{background-image:-webkit-linear-gradient(155deg,#40203a 0%,#3a172f 58%,#341530 100%);background-image:linear-gradient(155deg,#40203a 0%,#3a172f 58%,#341530 100%)}
 [data-theme="dark"] .pcard__type{background-image:-webkit-linear-gradient(158deg,#45203a 0%,#3a172f 70%);background-image:linear-gradient(158deg,#45203a 0%,#3a172f 70%)}
