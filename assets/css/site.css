@@ -244,9 +244,9 @@ a.pcard__media:hover img{-webkit-transform:scale(1.03);transform:scale(1.03)}
 [dir="rtl"] .fcard__name{line-height:1.3;margin-bottom:4px}
 [dir="rtl"] .contact__mail{font-family:"Instrument Serif","Amiri",Georgia,serif;line-height:1.5;letter-spacing:0}
 /* Stacked layouts: the heading column ends and the copy starts right under it,
-   so the gap has to come from the heading itself. */
+   so the gap has to come from the heading itself. Applies to both languages. */
 @media (max-width:991px){
-  [dir="rtl"] .sec__title{margin-bottom:22px}
+  .sec__title{margin-bottom:22px}
 }
 @media (max-width:767px){
   [dir="rtl"] .hero__name{line-height:1.22}
