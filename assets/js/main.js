@@ -13,8 +13,6 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  document.documentElement.className = (document.documentElement.className + " js-ready").replace(/^\s+/, "");
-
   var AR = {
   "skip": "روح على المحتوى",
   "nav.work": "المشاريع",
@@ -129,7 +127,10 @@
   "footer.top": "لأعلى",
   "hero.stackk": "الستاك",
   "p.player.stack": "⁦C++⁩ · كونسول · داتا ستراكتشرز",
-  "nav.menu": "القائمة"
+  "nav.menu": "القائمة",
+  "hero.index": "المحتوى",
+  "state.line": "النسخة اللي في المتصفح هي الوحيدة اللي بتتحسب.",
+  "state.k": "طريقة شغلي"
 };
   var COUNTS = {"mean": 1, "ux": 6, "front": 6, "ai": 2};
   var AR_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669";
@@ -256,7 +257,7 @@
 
   /* 5. Reveals ------------------------------------------------------------ */
   var reveals = $$(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
@@ -265,6 +266,66 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* 5b. Smooth in-page navigation ----------------------------------------- */
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var headerOffset = function () {
+    var head = document.getElementById("mast");
+    return head ? head.offsetHeight + 8 : 0;
+  };
+  var scrollToY = function (target) {
+    var start = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var dist = target - start;
+    if (reduceMotion || !window.requestAnimationFrame || Math.abs(dist) < 2) {
+      window.scrollTo(0, target);
+      return;
+    }
+    var t0 = null;
+    var dur = 620;
+    var ease = function (t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; };
+    var step = function (ts) {
+      if (t0 === null) t0 = ts;
+      var pr = (ts - t0) / dur;
+      if (pr > 1) pr = 1;
+      window.scrollTo(0, Math.round(start + dist * ease(pr)));
+      if (pr < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  };
+  var anchors = document.getElementsByTagName("a");
+  var jumpTo = function (ev) {
+    var href = this.getAttribute("href") || "";
+    if (href.charAt(0) !== "#" || href.length < 2) return;
+    var el = document.getElementById(href.slice(1));
+    if (!el) return;
+    if (this.id === "copyMail") return;
+    ev.preventDefault();
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var y = top - headerOffset();
+    if (y < 0) y = 0;
+    scrollToY(y);
+    if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#" + href.slice(1));
+  };
+  for (var ai = 0; ai < anchors.length; ai++) {
+    var href = anchors[ai].getAttribute("href") || "";
+    if (href.charAt(0) === "#" && href.length > 1) anchors[ai].addEventListener("click", jumpTo);
+  }
+
+  /* 5c. Land on a hash link with the header offset ----------------------- */
+  var landOnHash = function () {
+    var h = location.hash || "";
+    if (h.length < 2) return;
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+    var y = top - headerOffset();
+    if (y < 0) y = 0;
+    window.scrollTo(0, y);
+  };
+  if (location.hash && location.hash.length > 1) {
+    landOnHash();
+    setTimeout(landOnHash, 60);
   }
 
   /* 6. Copy email --------------------------------------------------------- */
