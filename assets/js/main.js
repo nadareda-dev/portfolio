@@ -142,7 +142,7 @@
   function setTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     if (themeBtn) themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
-    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#33102A" : "#FFF3E7");
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#5B2A44" : "#FFF3E7");
     store.set("nada-theme", theme);
   }
 
